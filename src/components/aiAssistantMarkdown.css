@@ -1,0 +1,122 @@
+.ai-markdown {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.ai-markdown > :first-child {
+  margin-top: 0;
+}
+
+.ai-markdown > :last-child {
+  margin-bottom: 0;
+}
+
+.ai-markdown p,
+.ai-markdown ul,
+.ai-markdown ol,
+.ai-markdown blockquote,
+.ai-markdown pre,
+.ai-markdown table {
+  margin: 0.65rem 0;
+}
+
+.ai-markdown h1,
+.ai-markdown h2,
+.ai-markdown h3,
+.ai-markdown h4 {
+  margin: 1rem 0 0.5rem;
+  font-weight: 700;
+  line-height: 1.35;
+}
+
+.ai-markdown h1 {
+  font-size: 1.35rem;
+}
+
+.ai-markdown h2 {
+  font-size: 1.2rem;
+}
+
+.ai-markdown h3,
+.ai-markdown h4 {
+  font-size: 1.05rem;
+}
+
+.ai-markdown ul,
+.ai-markdown ol {
+  padding-left: 1.5rem;
+}
+
+.ai-markdown ul {
+  list-style: disc;
+}
+
+.ai-markdown ol {
+  list-style: decimal;
+}
+
+.ai-markdown li + li {
+  margin-top: 0.25rem;
+}
+
+.ai-markdown blockquote {
+  border-left: 3px solid #475569;
+  padding-left: 0.75rem;
+  color: #cbd5e1;
+}
+
+.ai-markdown pre,
+.ai-markdown table {
+  max-width: 100%;
+  overflow-x: auto;
+}
+
+.ai-markdown pre {
+  border-radius: 0.75rem;
+  background: #020617;
+  padding: 0.75rem;
+}
+
+.ai-markdown code {
+  border-radius: 0.25rem;
+  background: #020617;
+  padding: 0.1rem 0.25rem;
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 0.9em;
+}
+
+.ai-markdown pre code {
+  background: transparent;
+  padding: 0;
+}
+
+.ai-markdown table {
+  display: block;
+  border-collapse: collapse;
+}
+
+.ai-markdown th,
+.ai-markdown td {
+  border: 1px solid #475569;
+  padding: 0.35rem 0.6rem;
+}
+
+.ai-markdown .katex-display {
+  max-width: 100%;
+  margin: 0.75rem 0;
+  overflow-x: auto;
+  overflow-y: hidden;
+  padding: 0.15rem 0;
+  text-align: left;
+}
+
+.ai-markdown .katex-display > .katex {
+  display: inline-block;
+  min-width: max-content;
+}
+
+@media (max-width: 640px) {
+  .ai-markdown .katex {
+    font-size: 0.9em;
+  }
+}

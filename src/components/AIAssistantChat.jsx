@@ -1,7 +1,13 @@
 import { Bot, Copy, LoaderCircle, MessageSquareText, Plus, Send, Trash2, UserRound } from 'lucide-react';
+import ReactMarkdown from 'react-markdown';
+import rehypeKatex from 'rehype-katex';
+import remarkMath from 'remark-math';
 import { useEffect, useRef, useState } from 'react';
 import api from '../services/api.js';
 import { usePreferences } from '../context/PreferencesContext.jsx';
+import normalizeLatexDelimiters from '../utils/normalizeLatexDelimiters.js';
+import 'katex/dist/katex.min.css';
+import './aiAssistantMarkdown.css';
 
 const languages = [
   { value: 'auto', label: 'Awtomatiki kesgitle' },
@@ -268,13 +274,22 @@ export default function AIAssistantChat() {
                         <Bot size={15} />
                       </div>
                     )}
-                    <div className={`max-w-[88%] whitespace-pre-wrap break-words rounded-2xl px-4 py-3 text-sm leading-6 ${
+                    <div className={`max-w-[88%] min-w-0 break-words rounded-2xl px-4 py-3 text-sm leading-6 ${
                       isUser
-                        ? 'bg-cyan-500 text-slate-950'
+                        ? 'whitespace-pre-wrap bg-cyan-500 text-slate-950'
                         : 'border border-slate-700 bg-slate-900 text-slate-200'
                     }`}
                     >
-                      {message.content}
+                      {isUser ? message.content : (
+                        <div className="ai-markdown">
+                          <ReactMarkdown
+                            remarkPlugins={[remarkMath]}
+                            rehypePlugins={[[rehypeKatex, { throwOnError: false, trust: false }]]}
+                          >
+                            {normalizeLatexDelimiters(message.content)}
+                          </ReactMarkdown>
+                        </div>
+                      )}
                     </div>
                     {isUser && (
                       <div className="mt-1 flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-slate-800 text-slate-300">
