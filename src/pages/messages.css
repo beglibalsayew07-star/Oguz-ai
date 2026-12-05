@@ -1,0 +1,35 @@
+.messages-scroll-area {
+  scrollbar-color: #334155 transparent;
+  scrollbar-width: thin;
+}
+
+.messages-scroll-area::-webkit-scrollbar {
+  width: 6px;
+}
+
+.messages-scroll-area::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.messages-scroll-area::-webkit-scrollbar-thumb {
+  border-radius: 999px;
+  background: #334155;
+}
+
+.messages-mobile-back {
+  display: none;
+}
+
+@media (max-width: 767px) {
+  .messages-layout.messages-chat-open .messages-sidebar {
+    display: none;
+  }
+
+  .messages-layout:not(.messages-chat-open) .messages-chat {
+    display: none;
+  }
+
+  .messages-mobile-back {
+    display: flex;
+  }
+}
