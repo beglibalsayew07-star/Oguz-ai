@@ -317,10 +317,10 @@ export default function MessagesPage() {
       <section
         className={`messages-layout ${
           activeConversation ? 'messages-chat-open' : ''
-        } grid h-[min(760px,calc(100vh-13rem))] min-h-[520px] grid-cols-1 overflow-hidden rounded-3xl border border-slate-800 bg-slate-900/80 shadow-2xl shadow-slate-950/30 md:grid-cols-[320px_minmax(0,1fr)] xl:grid-cols-[350px_minmax(0,1fr)]`}
+        } grid h-[min(700px,calc(100dvh-11rem))] min-h-[420px] grid-cols-1 overflow-hidden rounded-3xl border border-slate-800 bg-slate-900/80 shadow-2xl shadow-slate-950/30 md:h-[min(760px,calc(100vh-13rem))] md:min-h-[520px] md:grid-cols-[320px_minmax(0,1fr)] xl:grid-cols-[350px_minmax(0,1fr)]`}
         aria-label="Messages"
       >
-        <aside className="messages-sidebar flex min-h-0 flex-col border-r border-slate-800 bg-slate-950/50">
+        <aside className="messages-sidebar flex min-h-0 min-w-0 flex-col border-b-0 border-slate-800 bg-slate-950/50 md:border-r">
           <div className="border-b border-slate-800 p-4 sm:p-5">
             <div className="flex items-center justify-between gap-3">
               <div>

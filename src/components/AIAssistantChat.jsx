@@ -181,12 +181,12 @@ export default function AIAssistantChat() {
           </div>
         </div>
 
-        <label className="flex items-center gap-2 text-sm text-slate-300">
-          Dil
+        <label className="flex w-full items-center justify-between gap-2 text-sm text-slate-300 sm:w-auto sm:justify-start">
+          <span className="shrink-0">Dil</span>
           <select
             value={preferences.aiResponseLanguage}
             onChange={(event) => updatePreference('aiResponseLanguage', event.target.value)}
-            className="rounded-xl border border-slate-700 bg-slate-950 px-3 py-2 text-sm text-white outline-none focus:border-cyan-500"
+            className="min-w-0 max-w-full flex-1 rounded-xl border border-slate-700 bg-slate-950 px-3 py-2 text-sm text-white outline-none focus:border-cyan-500 sm:flex-none"
           >
             {languages.map((option) => (
               <option key={option.value} value={option.value}>{option.label}</option>
@@ -195,8 +195,8 @@ export default function AIAssistantChat() {
         </label>
       </div>
 
-      <div className="grid min-h-[520px] md:grid-cols-[220px_minmax(0,1fr)]">
-        <aside className="border-b border-slate-800 p-3 md:border-b-0 md:border-r">
+      <div className="grid min-h-[460px] grid-cols-[minmax(0,1fr)] md:min-h-[520px] md:grid-cols-[220px_minmax(0,1fr)]">
+        <aside className="min-w-0 border-b border-slate-800 p-3 md:border-b-0 md:border-r">
           <div className="mb-3 flex items-center justify-between gap-2">
             <p className="text-xs font-semibold uppercase tracking-wide text-slate-400">Söhbet taryhy</p>
             <button
@@ -214,7 +214,7 @@ export default function AIAssistantChat() {
               Täze
             </button>
           </div>
-          <div className="flex max-h-36 gap-2 overflow-x-auto md:max-h-[440px] md:flex-col md:overflow-y-auto md:overflow-x-hidden">
+          <div className="flex max-h-36 gap-2 overflow-x-auto pb-1 md:max-h-[440px] md:flex-col md:overflow-y-auto md:overflow-x-hidden md:pb-0">
             {conversations.map((conversation) => (
               <button
                 type="button"
@@ -222,7 +222,7 @@ export default function AIAssistantChat() {
                 onClick={() => openConversation(conversation.id)}
                 disabled={isLoading || isLoadingHistory}
                 title={conversation.title}
-                className={`min-w-40 rounded-xl border px-3 py-2 text-left text-sm transition md:min-w-0 ${
+                className={`min-w-[150px] max-w-[200px] shrink-0 rounded-xl border px-3 py-2 text-left text-sm transition md:min-w-0 md:max-w-none md:shrink ${
                   conversation.id === conversationId
                     ? 'border-cyan-500/40 bg-cyan-500/10 text-cyan-100'
                     : 'border-transparent bg-slate-950/50 text-slate-300 hover:border-slate-700'
@@ -240,11 +240,11 @@ export default function AIAssistantChat() {
           </div>
         </aside>
 
-        <div className="flex min-w-0 flex-col p-3 md:p-4">
+        <div className="flex min-w-0 flex-col p-2.5 sm:p-3 md:p-4">
           <div
             ref={messageListRef}
             aria-live="polite"
-            className="mb-3 flex max-h-[52vh] min-h-[300px] flex-1 flex-col gap-3 overflow-y-auto rounded-2xl border border-slate-800 bg-slate-950/70 p-3 md:max-h-[460px] md:min-h-[380px] md:p-4"
+            className="mb-3 flex max-h-[48dvh] min-h-[260px] flex-1 flex-col gap-3 overflow-y-auto rounded-2xl border border-slate-800 bg-slate-950/70 p-2.5 sm:p-3 md:max-h-[460px] md:min-h-[380px] md:p-4"
           >
             {isLoadingHistory ? (
               <div className="flex flex-1 items-center justify-center gap-2 text-sm text-slate-400">
@@ -274,7 +274,7 @@ export default function AIAssistantChat() {
                         <Bot size={15} />
                       </div>
                     )}
-                    <div className={`max-w-[88%] min-w-0 break-words rounded-2xl px-4 py-3 text-sm leading-6 ${
+                    <div className={`max-w-[88%] min-w-0 break-words rounded-2xl px-3 py-2.5 text-sm leading-6 sm:px-4 sm:py-3 ${
                       isUser
                         ? 'whitespace-pre-wrap bg-cyan-500 text-slate-950'
                         : 'border border-slate-700 bg-slate-900 text-slate-200'

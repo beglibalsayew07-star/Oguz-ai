@@ -176,7 +176,7 @@ export default function NotificationBell() {
   };
 
   return (
-    <div className="relative" ref={rootRef}>
+    <div className="notification-bell-root" ref={rootRef}>
       <button
         type="button"
         onClick={() => {

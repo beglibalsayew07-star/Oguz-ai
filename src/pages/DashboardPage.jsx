@@ -138,12 +138,12 @@ export default function DashboardPage() {
       ) : summary && (
         <>
           <section aria-label="Şahsy okuw maglumatlary" className="rounded-3xl border border-slate-800 bg-slate-900/80 p-5 md:p-6">
-            <div className="mb-5 flex items-center justify-between gap-3">
+            <div className="mb-5 flex flex-wrap items-center justify-between gap-2 sm:gap-3">
               <div>
                 <h2 className="text-lg font-semibold text-white">Talyp maglumatlary</h2>
                 <p className="mt-1 text-sm text-slate-400">Hasabyňdan we maglumatlar bazasyndan</p>
               </div>
-              <Link to="/profile" className="inline-flex items-center gap-1 text-sm font-medium text-cyan-300 hover:text-cyan-200">
+              <Link to="/profile" className="inline-flex shrink-0 items-center gap-1 whitespace-nowrap text-sm font-medium text-cyan-300 hover:text-cyan-200">
                 Profili dolandyr <ArrowRight size={15} />
               </Link>
             </div>

@@ -115,6 +115,20 @@ export default function MainLayout({ children }) {
   const pageLabel = currentPage ? t(currentPage.key) : 'OGUZ AI';
 
   useEffect(() => {
+    if (!isMobileNavOpen) return undefined;
+    const handleKeyDown = (event) => {
+      if (event.key === 'Escape') setIsMobileNavOpen(false);
+    };
+    const previousOverflow = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+    window.addEventListener('keydown', handleKeyDown);
+    return () => {
+      document.body.style.overflow = previousOverflow;
+      window.removeEventListener('keydown', handleKeyDown);
+    };
+  }, [isMobileNavOpen]);
+
+  useEffect(() => {
     if (!user?.id) return undefined;
     let active = true;
     const checkAnnouncements = async () => {
