@@ -1,6 +1,24 @@
-# University AI Assistant
+# University AI Assistant (OGUZ AI)
 
 Türkmen dilinde döredilen, akademiki işlerde kömek edýän AI we okuw platformasy.
+
+## Öňünden syn (Preview)
+
+**Canlı statik frontend önizlemesi (GitHub Pages):** https://beglibalsayew07-star.github.io/Oguz-ai/
+
+> **Bellik:** GitHub Pages diňe statik React/Vite interfeýsini görkezýär; giriş, MySQL maglumatlar bazasy, faýl ýükleme we Gemini AI API soraglary üçin backend serweriň (`npm run dev` ýa-da `npm start`) işledilmegi zerurdyr.
+
+### Giriş sahypasy
+![OGUZ AI Giriş sahypasy](docs/screenshots/login.png)
+
+### Talyp paneli (Baş sahypa)
+![OGUZ AI Baş sahypa](docs/screenshots/dashboard.png)
+
+### AI kömekçisi (Markdown we LaTeX/KaTeX goldawy)
+![OGUZ AI Kömekçisi](docs/screenshots/ai-assistant.png)
+
+### Okuw materiallary
+![OGUZ AI Okuw materiallary](docs/screenshots/materials.png)
 
 ## Gysgaça düşünje
 

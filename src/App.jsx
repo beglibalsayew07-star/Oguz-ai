@@ -170,7 +170,7 @@ export default function App() {
   return (
     <PreferencesProvider>
       <AuthProvider>
-        <BrowserRouter>
+        <BrowserRouter basename={import.meta.env.BASE_URL}>
           <AppRoutes />
         </BrowserRouter>
       </AuthProvider>

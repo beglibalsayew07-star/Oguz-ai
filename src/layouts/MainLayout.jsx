@@ -57,7 +57,7 @@ function Sidebar({ mobile = false, onNavigate }) {
   return (
     <aside className={`app-sidebar${mobile ? ' app-sidebar-mobile' : ''}`} aria-label={t('workspace')}>
       <div className="sidebar-brand">
-        <img src="/oguz-university-logo.png" alt="" className="sidebar-logo" />
+        <img src={`${import.meta.env.BASE_URL}oguz-university-logo.png`} alt="" className="sidebar-logo" />
         <div className="sidebar-brand-copy">
           <strong>OGUZ <span>AI</span></strong>
           <small>University assistant</small>

@@ -14,7 +14,7 @@ import { Link } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext.jsx';
 import './login.css';
 
-const universityLogo = '/oguz-university-logo.png';
+const universityLogo = `${import.meta.env.BASE_URL}oguz-university-logo.png`;
 const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
 export default function AuthPage({ mode = 'login' }) {
